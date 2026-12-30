@@ -94,7 +94,7 @@ func run() error {
 }
 func main() {
 	if err := run(); err != nil {
-		msg, _ := syscall.UTF16PtrFromString("Не удалось запустить приложение. Проверьте Microsoft Edge и доступ к папке LocalAppData. " + err.Error())
+		msg, _ := syscall.UTF16PtrFromString("Не удалось запустить приложение. Проверьте браузер по умолчанию и доступ к папке LocalAppData. " + err.Error())
 		title, _ := syscall.UTF16PtrFromString("EGS АutoGift")
 		syscall.NewLazyDLL("user32.dll").NewProc("MessageBoxW").Call(0, uintptr(unsafe.Pointer(msg)), uintptr(unsafe.Pointer(title)), 16)
 	}

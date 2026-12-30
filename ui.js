@@ -53,7 +53,10 @@ function vpn(){
 }
 function second(){ask('Включите Sota VPN','Подключите VPN для всего компьютера. Когда соединение установится, сравним сетевые маршруты.','Сравнить',async()=>{if(!await call('after'))ask('Сеть не определена','Убедитесь, что Sota VPN подключён для всего компьютера.','Повторить',second)})}
 function region(){ask('Страна аккаунта','Введите две латинские буквы кода страны, указанной в Epic Games.','Сохранить',v=>call('country',v),true)}
-function login(){call('login')}
+function login(){
+ if(!s.engine)return ask('Компонент для автополучения','Для автоматического оформления нужен отдельный Chrome for Testing. Загрузить около 332 МБ в папку приложения? Обычный браузер и его настройки останутся прежними.','Загрузить',()=>call('install'))
+ call('login')
+}
 function auto(){if(s.auto)call('auto',false)
  else if(!s.adapter)vpn()
  else if(!s.country)region()
@@ -65,16 +68,18 @@ function render(v){
  const main=!s.adapter?['Первый запуск','Настройте Sota VPN','Определим, когда можно подключаться к магазину Epic Games.','Настроить VPN',vpn]:
  !s.country?['Настройка','Выберите регион','Укажите страну аккаунта Epic Games.','Указать страну',region]:
  !s.online?['Ожидание VPN','Подключите Sota VPN','Проверки приостановлены до подключения.','Проверить сеть',()=>call('refresh')]:
- !s.login?['Настройка','Войдите в Epic Games','Войдите на сайте магазина и закройте окно Edge.','Войти в Epic Games',login]:
+ !s.engine?['Автополучение','Подготовьте вход','Для автоматического получения игр нужен отдельный браузерный компонент.','Настроить вход',login]:
+ !s.login?['Настройка','Войдите в Epic Games','Войдите на сайте магазина и закройте окно входа.','Войти в Epic Games',login]:
  s.auto?['Автополучение включено','Раздачи под контролем','Проверяем бесплатные игры '+({15:'каждые 15 минут',60:'каждый час',360:'каждые 6 часов'}[s.interval])+'.','Проверить сейчас',()=>call('check')]:
  ['Автополучение выключено','Всё готово','Получайте бесплатные игры при подключённом VPN.','Включить автополучение',auto]
- if(s.busy)main.splice(0,4,'В процессе',s.busy,s.busy.includes('Epic')?'Войдите в аккаунт и закройте окно Edge.':'Это может занять несколько секунд.','Подождите…')
+ if(s.busy)main.splice(0,4,'В процессе',s.busy,s.busy.includes('Epic')?'Войдите в аккаунт и закройте окно входа.':s.busy.includes('Chrome')?'Загрузка может занять несколько минут.':'Это может занять несколько секунд.','Подождите…')
  ;['status','title','subtitle','action'].forEach((k,i)=>$('#'+k).textContent=main[i])
  $('#action').onclick=main[4];$('#action').disabled=!!s.busy
  $('#status').classList.toggle('ok',!!s.auto&&s.online)
  for(const id of ['connections','settings','history'])$('#'+id).replaceChildren()
  row('#connections','vpn','Sota VPN',s.adapter?(s.online?'Подключён · ':'Ожидание · ')+s.adapter:'Сеть ещё не настроена',s.adapter?'Изменить':'Настроить',vpn)
- row('#connections','user','Epic Games',s.login?'Профиль Edge сохранён · '+s.country:'Требуется вход в аккаунт',s.login?'Войти снова':'Войти',()=>!s.adapter?vpn():!s.country?region():login())
+ row('#connections','user','Epic Games',s.login?'Профиль сохранён · '+s.country:'Требуется вход в аккаунт',s.login?'Войти снова':'Войти',()=>!s.adapter?vpn():!s.country?region():login())
+ if(s.online)row('#connections','gift','Раздачи в браузере','Открыть магазин вручную без автополучения','Открыть',()=>call('store'))
  row('#settings','globe','Страна аккаунта',s.country||'Не указана','Изменить',region)
  row('#settings','gift','Автополучение','Только бесплатные раздачи при активном VPN',s.auto,auto)
  row('#settings','clock','Частота проверок','Пока работает автополучение',null)
@@ -89,4 +94,33 @@ function render(v){
  if(s.busy)all('.row button,.row select').forEach(b=>b.disabled=true)
 }
 window.updateUI=render
-if(window.autoGift)call('state')
+if(location.protocol==='http:'&&location.hostname==='127.0.0.1'){
+ const token=location.hash.slice(1)||sessionStorage.getItem('access')
+ if(token)sessionStorage.setItem('access',token)
+ history.replaceState(null,'','/')
+ const post=(path,body)=>fetch(path,{method:'POST',headers:{'X-AutoGift':token},body})
+ const lost=()=>{toast('Связь прервана. Снова запустите EXE.');$('#status').textContent='Нет связи · запустите EXE повторно'}
+ window.autoGift=async(cmd,arg)=>{
+  try{return await (await post('/api',JSON.stringify([cmd,arg]))).json()}
+  catch{lost();return {error:'Откройте приложение снова.'}}
+ }
+ async function listen(){
+  const response=await post('/events')
+  if(!response.ok)throw Error()
+  const reader=response.body.pipeThrough(new TextDecoderStream()).getReader()
+  let rest=''
+  while(true){
+   const {done,value}=await reader.read()
+   if(done)break
+   const parts=(rest+value).split('\n\n')
+   rest=parts.pop()
+   for(const event of parts){
+    const value=event.slice(6)
+    if(value!=='ready'&&value!=='""')toast(JSON.parse(value))
+    await call('state')
+   }
+  }
+  lost()
+ }
+ listen().catch(lost)
+}else if(window.autoGift)call('state')

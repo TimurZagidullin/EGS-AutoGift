@@ -2,6 +2,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const {execFileSync} = require('node:child_process')
 const {setTimeout:sleep} = require('node:timers/promises')
+const {engine}=require('./browser.cjs')
 const {chromium} = require('playwright-core')
 const {offers,safeOrder} = require('./rules.cjs')
 const home = 'https://store.epicgames.com/en-US/free-games'
@@ -55,8 +56,8 @@ async function main() {
   }
   guard()
   const login=process.argv.includes('--login')
-  const context=await chromium.launchPersistentContext(path.join(folder,'Edge'),{
-    channel:'msedge',headless:!login,locale:'en-US',serviceWorkers:'block'
+  const context=await chromium.launchPersistentContext(path.join(folder,'EpicProfile'),{
+    executablePath:engine(),headless:!login,locale:'en-US',serviceWorkers:'block'
   })
   let checking=false
   const timer=setInterval(()=>{
@@ -105,7 +106,7 @@ async function main() {
   } finally {clearInterval(timer); await context.close()}
 }
 if(require.main===module) main().catch(()=>{
-  notify('Проверка не завершена. Проверьте сеть, Microsoft Edge и вход в Epic.')
+  notify('Проверка не завершена. Проверьте сеть, браузер и вход в Epic.')
   process.exitCode=1
 })
 module.exports={claim}

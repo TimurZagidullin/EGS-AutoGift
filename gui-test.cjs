@@ -6,7 +6,7 @@ const {chromium}=require('playwright-core')
  try{
  const p=c.pages()[0]||await c.waitForEvent('page')
  p.setDefaultTimeout(4000)
- const s={auto:false,startup:false,notifications:true,interval:60,history:[]}
+ const s={engine:true,auto:false,startup:false,notifications:true,interval:60,history:[]}
  await p.exposeBinding('autoGift',({frame},cmd,arg)=>{
  assert.equal(frame.url(),url)
  if(cmd==='after'){s.adapter='Sota';s.online=true}

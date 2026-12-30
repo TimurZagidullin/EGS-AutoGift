@@ -12,7 +12,7 @@ for(const value of ['1.00','-1','0.01','$10.00','0 + tax','','0\nTotal 1']) asse
 assert(!safeOrder('Other Game\nTotal $0.00',game.title))
 assert(safeOrder('Test Game\nTotal\n0,00 ₽',game.title))
 async function test(){
- const browser=await chromium.launch({channel:process.platform==='win32'?'msedge':'chrome',args:['--disable-background-networking']})
+ const browser=await chromium.launch({...(process.platform==='win32'?{executablePath:require('./browser.cjs').engine()}:{channel:'chrome'}),args:['--disable-background-networking']})
  try {
  for(const mode of ['free','paid','owned','vpn','pending','unconfirmed']){
   const page=await browser.newPage()

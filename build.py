@@ -13,7 +13,7 @@ with zipfile.ZipFile(build/'runtime.zip','w',zipfile.ZIP_DEFLATED,compresslevel=
  z.write(node,'node.exe')
  z.write(build/'LICENSE-Node.txt','LICENSE-Node.txt')
  z.write(build/'go/LICENSE','LICENSE-Go.txt')
- for name in ['epic.cjs','rules.cjs','desktop.cjs','ui.html','ui.js','startup.ps1','notify.ps1','route.ps1']: z.write(name)
+ for name in ['browser.cjs','panel.cjs','epic.cjs','rules.cjs','desktop.cjs','ui.html','ui.js','startup.ps1','notify.ps1','route.ps1']: z.write(name)
  for p in (modules/'playwright-core').rglob('*'):
   if p.is_file() and p.name!='.DS_Store' and p.suffix.lower()!='.md': z.write(p,Path('node_modules')/p.relative_to(modules))
 out=project/'dist/EGS АutoGift.exe'
