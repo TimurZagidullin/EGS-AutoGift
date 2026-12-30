@@ -1,0 +1,67 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:">
+<title>EGS АutoGift</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#101014;color:#f6f5fa;font:15px "Segoe UI",Arial,sans-serif}
+body{margin:auto;max-width:940px;padding:0 40px 30px}
+header,nav,.row,.brand,button,.ico,.flex{display:flex;align-items:center}header{justify-content:space-between;height:93px}
+.brand{font-size:20px;letter-spacing:-.7px;font-weight:700;gap:11px}.brand .ico{background:linear-gradient(145deg,#c1a6ff,#7443ec);color:white;border-radius:12px;width:36px;height:36px}
+nav{gap:4px;padding:4px;border-radius:15px;background:#1a1a20}
+button,select,input{font:inherit;border:none;border-radius:11px;padding:11px 16px;background:#2c2c36;color:#f6f5fe;font-size:14px;font-weight:500;cursor:pointer;transition:background .22s,transform .22s,color .22s,opacity .22s}
+button{gap:8px;justify-content:center}button:hover{background:#393843}button:active{transform:scale(.965)}button:disabled{opacity:.5;pointer-events:none}
+nav button{background:none;color:#a6a6b3;padding:9px 16px}nav .active{color:white;background:#32313c;box-shadow:0 2px 6px #0002}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.hero{isolation:isolate;position:relative;overflow:hidden;padding:32px;border-radius:24px;border:1px solid #494063;background:radial-gradient(ellipse at 79% 63%,#6645af88,transparent 48%),linear-gradient(116deg,#211f30,#302350)}
+.art{position:absolute;width:43%;height:100%;right:0;top:0;stroke:none;z-index:-1}
+h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-1.1px;line-height:1.2;margin:16px 0 8px}p,small{color:#aaa9b9;line-height:1.5;font-size:14px}.hero p{color:#cbc5df;max-width:58%}
+.primary{background:#c5afff;color:#211336;font-weight:600}.primary:hover{background:#d6c6ff}.hero button{margin-top:24px;padding:13px 20px}
+.status{color:#d5c5ff;display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600}.status:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px #ffffff0f}.ok{color:#71e4b7}
+h2{font-size:19px;letter-spacing:-.4px;margin:27px 0 15px}
+.panel{border-radius:20px;background:#1a1a20;border:1px solid #292931;padding:0 22px}
+.row{min-height:82px;gap:16px;padding:15px 0}.row+.row{border-top:1px solid #2b2b34}.row b{font-weight:550;font-size:16px}.row p{margin-top:4px;font-size:13px}
+.ico{width:42px;height:42px;justify-content:center;border-radius:13px;background:#2a263a;color:#c4aaff;flex:none}.grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.flex{gap:10px}.switch{padding:3px;width:45px;height:26px;border-radius:20px;display:block;background:#464650}.switch:after{display:block;content:"";width:20px;height:20px;border-radius:50%;background:white;transition:transform .28s cubic-bezier(.2,.8,.2,1)}.switch[aria-checked=true]{background:#9266f6}.switch[aria-checked=true]:after{transform:translateX(19px)}
+section:not([hidden]),dialog[open]{animation:enter .32s ease-out}dialog{border:1px solid #41404e;background:#202028;color:inherit;width:min(410px,90%);border-radius:22px;padding:26px}dialog h2{margin-top:0}dialog p{margin:12px 0 20px}dialog::backdrop{background:#06050baf;backdrop-filter:blur(6px)}dialog .flex{justify-content:flex-end}
+input{width:100%;margin-bottom:20px;cursor:text}#message{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#ede8ff;color:#241a3a;padding:14px 20px;border-radius:15px;box-shadow:0 8px 40px #0007;width:max-content;max-width:90%;pointer-events:none;transition:opacity .25s}#message:empty{opacity:0}
+#box{animation:float 5s ease-in-out infinite}.star{animation:shine 3s ease-in-out infinite alternate}.star:nth-child(even){animation-delay:-2s}
+@keyframes enter{from{opacity:0;transform:translateY(7px)}}@keyframes float{50%{transform:translateY(-7px)}}@keyframes shine{from{opacity:.35}to{opacity:1}}
+@media(max-width:740px){body{padding:0 18px 24px}.hero{padding:24px}.art{width:36%}h1{font-size:26px}nav button{padding:9px}.row{gap:10px}.panel{padding:0 14px}}
+@media(max-width:570px){header{flex-direction:column;height:auto;padding:16px;gap:16px}.row .ico,.art{display:none}.hero p{max-width:none}.row{flex-wrap:wrap}.grow{min-width:140px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<header><div class="brand"><span class="ico" data-icon="gift"></span>EGS АutoGift</div><nav><button class="active">Обзор</button><button>Настройки</button><button>История</button></nav></header>
+<section>
+<div class="hero">
+<svg class="art" viewBox="0 0 330 250" aria-hidden="true">
+<defs>
+<linearGradient id="l" x2=".4" y2="1"><stop stop-color="#bd95ff"/><stop offset="1" stop-color="#7544ee"/></linearGradient>
+<linearGradient id="r" x2="1" y2=".6"><stop stop-color="#8851ff"/><stop offset="1" stop-color="#4818ae"/></linearGradient>
+<linearGradient id="t" x2=".8" y2="1"><stop stop-color="#eddfff"/><stop offset="1" stop-color="#af79ff"/></linearGradient>
+<linearGradient id="w" x2=".25" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d8caff"/></linearGradient>
+<path id="spark" fill="#ede5ff" d="M0 -12Q1 -1 10 0Q1 1 0 12Q-1 1 -10 0Q-1 -1 0 -12"/>
+</defs>
+<ellipse cx="168" cy="219" rx="82" ry="10" fill="#21134f" opacity=".34" style="filter:blur(6px)"/>
+<g fill="none" stroke="#dac6ff" opacity=".19"><ellipse cx="165" cy="132" rx="153" ry="54" transform="rotate(-23 165 132)"/><circle cx="165" cy="132" r="115" stroke-dasharray="2 8"/></g>
+<use class="star" href="#spark" x="48" y="94"/><use class="star" href="#spark" x="268" y="55"/><use class="star" href="#spark" x="279" y="172"/><circle fill="#be9bff" cx="79" cy="178" r="4"/><circle fill="#fff" cx="105" cy="44" r="2"/>
+<g id="box"><g transform="rotate(8 165 130)">
+<path fill="url(#l)" d="M89 109L165 139V216L94 188Q89 186 89 181Z"/>
+<path fill="url(#r)" d="M165 139L241 109V181Q241 186 236 188L165 216Z"/>
+<path fill="url(#w)" d="M116 120L137 128V205L116 197Z"/><path fill="#b9a2ff" d="M193 128L214 120V197L193 205Z"/>
+<path fill="#220957" opacity=".26" d="M89 116L165 146L241 116V130L165 160L89 130Z"/>
+<path fill="url(#t)" d="M81 94L165 62L249 94L165 128Z"/>
+<path fill="url(#l)" d="M81 94L165 128V151L81 117Z"/><path fill="url(#r)" d="M165 128L249 94V117L165 151Z"/>
+<path fill="white" d="M111 106L195 73L218 82L134 116Z M112 82L135 73L219 106L196 116Z"/>
+<path fill="url(#w)" d="M111 106L134 116V139L111 129Z"/><path fill="#d2c2ff" d="M196 116L219 106V129L196 139Z"/>
+<path stroke="#bca3ff" stroke-width="13" fill="none" d="M165 91C92 98 118 26 165 91C232 91 215 24 165 91Z"/>
+<path stroke="url(#w)" stroke-width="12" fill="none" d="M165 89C90 73 131 12 165 89C235 65 193 13 165 89Z"/>
+<rect x="153" y="79" width="24" height="19" rx="8" fill="url(#w)"/>
+</g></g></svg>
+<div class="status" id="status">EGS АutoGift</div>
+<h1 id="title">Бесплатные игры</h1><p id="subtitle">Подготовка приложения…</p>
+<button class="primary" id="action" disabled>Настроить</button></div>
+<h2>Подключения</h2><div class="panel" id="connections"></div>
+</section>
+<section hidden><h2>Настройки</h2><div class="panel" id="settings"></div></section>
+<section hidden><h2>История проверок</h2><div class="panel" id="history"></div></section>
+<dialog><h2></h2><p></p><input placeholder="Код страны, например KZ" maxlength="2" aria-label="Страна аккаунта"><div class="flex"><button id="cancel">Отмена</button><button class="primary" id="next">Далее</button></div></dialog>
+<div id="message" role="status"></div><script src="ui.js"></script></html>

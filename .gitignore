@@ -1,0 +1,22 @@
+# Only source files and the Windows release belong in this repository.
+*
+!/.gitignore
+!/build.py
+!/launcher.go
+!/package.json
+!/package-lock.json
+!/ui.html
+!/ui.js
+!/desktop.cjs
+!/epic.cjs
+!/rules.cjs
+!/gui-test.cjs
+!/test.cjs
+!/notify.ps1
+!/route.ps1
+!/startup.ps1
+!/overview.png
+!/active.png
+!/settings.png
+!/dist/
+!/dist/EGS АutoGift.exe
